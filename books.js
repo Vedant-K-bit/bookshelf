@@ -31,7 +31,45 @@ app.get("/create", (req, res) => {
     res.render('create')
 })
 
+app.get("/read", (req, res) => {
+     createModel.find().then((books) =>{
+        res.send(books)
+     })
+})
+
 app.post("/new", createMiddleware,(req, res) => {
+   createModel.find().then((books) => {
+    res.send(books)
+   })
+})
+
+app.get("/updatedetails", (req, res) => {
+    res.render('updatedetails')
+})
+
+app.post("/updated", async (req, res) => {
+    const {title, page} = req.body
+   await createModel.findOneAndUpdate({
+     title : title
+   }, {
+     page : page 
+   })
+
+   createModel.find().then((books) => {
+    res.send(books)
+   })
+})
+
+app.get("/deletedetails", (req, res) => {
+    res.render('deletedetails')
+})
+app.post("/deleted", async (req, res) => {
+    const {title} = req.body
+    await createModel.findOneAndDelete({
+    title : title
+   })
+
+
    createModel.find().then((books) => {
     res.send(books)
    })
